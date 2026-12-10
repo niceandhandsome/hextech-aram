@@ -1,0 +1,46 @@
+name: Auto-update ARAM data
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack automation
+        run: unzip -o automation.zip -d automation
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r automation/requirements.txt
+
+      - name: Check source release
+        id: check
+        run: python automation/check_update.py
+
+      - name: Rebuild site
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          python automation/update_data.py --skip-assets
+          python automation/build_single.py
+          python automation/build_lite.py
+
+      - name: Commit updated site
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "${{ steps.check.outputs.release }}" > .last-release
+          git add index.html .last-release
+          git diff --cached --quiet || git commit -m "Auto-update ARAM data (${{ steps.check.outputs.patch }})"
+          git push
