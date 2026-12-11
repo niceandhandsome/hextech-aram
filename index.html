@@ -38,7 +38,7 @@ a:hover{color:#e3c47b}
     "https://testingcf.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/app.html",
     "https://raw.githubusercontent.com/niceandhandsome/hextech-aram/main/app.html"
   ];
-  const STAMP = "20261211094639";
+  const STAMP = "20261211094902";
   const CACHE = "ht-app-v1";
   const status = document.getElementById("status");
   const retry = document.getElementById("retry");
@@ -71,6 +71,14 @@ a:hover{color:#e3c47b}
     document.write(html);
     document.close();
   }
+  function delayedFetch(url, delay, signal) {
+    return new Promise((resolve, reject) => {
+      if (signal.aborted) return reject(new Error("aborted"));
+      const timer = setTimeout(() => { fetchOne(url, signal).then(resolve, reject); }, delay);
+      signal.addEventListener("abort", () => { clearTimeout(timer); reject(new Error("aborted")); }, { once: true });
+    });
+  }
+
   async function fetchOne(url, signal) {
     const res = await fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "v=" + STAMP, { cache: "no-store", signal: signal });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -88,7 +96,7 @@ a:hover{color:#e3c47b}
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
     try {
-      const html = await Promise.any(CDN.map(url => fetchOne(url, controller.signal)));
+      const html = await Promise.any(CDN.map((url, i) => delayedFetch(url, i * 1800, controller.signal)));
       clearTimeout(timer);
       controller.abort();
       await writeCache(STAMP, html);
