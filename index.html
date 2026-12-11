@@ -33,36 +33,91 @@ a:hover{color:#e3c47b}
 </div>
 <script>
 (() => {
-  const CDN = "https://gcore.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/app.html";
-  const STAMP = "20261211093221";
+  const CDN = [
+    "https://gcore.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/app.html",
+    "https://testingcf.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/app.html",
+    "https://raw.githubusercontent.com/niceandhandsome/hextech-aram/main/app.html"
+  ];
+  const STAMP = "20261211094639";
+  const CACHE = "ht-app-v1";
   const status = document.getElementById("status");
   const retry = document.getElementById("retry");
   let busy = false;
+
+  function cacheKey(k) { return location.origin + "/__ht_app_" + k; }
+  async function readCache(k) {
+    try {
+      const cache = await caches.open(CACHE);
+      const res = await cache.match(cacheKey(k));
+      if (!res) return null;
+      const html = await res.text();
+      return html.includes('id="heroView"') ? html : null;
+    } catch (e) { return null; }
+  }
+  async function writeCache(k, html) {
+    try {
+      const cache = await caches.open(CACHE);
+      await cache.put(cacheKey(k), new Response(html, { headers: { "Content-Type": "text/html" } }));
+    } catch (e) {}
+  }
+  async function clearStamp() {
+    try {
+      const cache = await caches.open(CACHE);
+      await cache.delete(cacheKey(STAMP));
+    } catch (e) {}
+  }
+  function render(html) {
+    document.open();
+    document.write(html);
+    document.close();
+  }
+  async function fetchOne(url, signal) {
+    const res = await fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "v=" + STAMP, { cache: "no-store", signal: signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const html = await res.text();
+    if (!html.includes('id="heroView"')) throw new Error("内容不完整");
+    return html;
+  }
   async function load() {
     if (busy) return;
     busy = true; retry.hidden = true;
     status.innerHTML = "正在加载海克斯大乱斗数据…<br>首次加载约需几秒";
-    const urls = [CDN + "?v=" + STAMP, "app.html"];
-    let lastError = null;
-    for (const url of urls) {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const html = await res.text();
-        if (!html.includes("HEXTECH MAYHEM")) throw new Error("内容不完整");
-        document.open();
-        document.write(html);
-        document.close();
-        return;
-      } catch (err) { lastError = err; }
+    const cached = await readCache(STAMP);
+    if (cached) { render(cached); return; }
+    const lastGood = await readCache("last-good");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const html = await Promise.any(CDN.map(url => fetchOne(url, controller.signal)));
+      clearTimeout(timer);
+      controller.abort();
+      await writeCache(STAMP, html);
+      await writeCache("last-good", html);
+      render(html);
+      return;
+    } catch (err) {
+      clearTimeout(timer);
+      controller.abort();
     }
+    if (lastGood) {
+      render(lastGood);
+      return;
+    }
+    status.innerHTML = "主节点不可用，正在打开备用页面…<br><span style='color:#b9a276;font-size:10px'>这一步可能较慢</span>";
+    try {
+      const html = await fetchOne("app.html", null);
+      await writeCache(STAMP, html);
+      await writeCache("last-good", html);
+      render(html);
+      return;
+    } catch (err) {}
     busy = false;
-    status.innerHTML = "加载失败，请检查网络后重试。<br><span style='color:#b9a276;font-size:10px'>" + String(lastError && lastError.message || "") + "</span>";
+    status.innerHTML = "加载失败，请检查网络后重试。<br><span style='color:#b9a276;font-size:10px'>可以点下方直接打开完整页面</span>";
     retry.hidden = false;
   }
-  retry.addEventListener("click", load);
+  retry.addEventListener("click", async () => { await clearStamp(); load(); });
   load();
 })();
-</script>
+</script></script>
 </body>
 </html>
