@@ -33,7 +33,8 @@ a:hover{color:#e3c47b}
 </div>
 <script>
 (() => {
-  const STAMP = "20261214035139";
+  const STAMP = "20261214035731";
+  const VERSION_URL = "version.json";
   const FILE = "app-" + STAMP + ".html";
   const CDN = [
     "https://gcore.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/" + FILE,
@@ -87,10 +88,26 @@ a:hover{color:#e3c47b}
     if (!html.includes('id="heroView"')) throw new Error("内容不完整");
     return html;
   }
+  async function ensureLatest() {
+    try {
+      const res = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const info = await res.json();
+        if (info.version && info.version !== STAMP) {
+          location.replace(location.pathname + "?v=" + encodeURIComponent(info.version) + location.hash);
+          return false;
+        }
+      }
+    } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    return true;
+  }
+
   async function load() {
     if (busy) return;
     busy = true; retry.hidden = true;
     status.innerHTML = "正在加载海克斯大乱斗数据…<br>首次加载约需几秒";
+    if (!(await ensureLatest())) return;
     const cached = await readCache(STAMP);
     if (cached) { render(cached); return; }
     const lastGood = await readCache("last-good");
