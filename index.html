@@ -33,7 +33,7 @@ a:hover{color:#e3c47b}
 </div>
 <script>
 (() => {
-  const STAMP = "20261214094119";
+  const STAMP = "20261214094758";
   const VERSION_URL = "version.json";
   const FILE = "app-" + STAMP + ".html";
   const CDN = [
@@ -89,8 +89,10 @@ a:hover{color:#e3c47b}
     return html;
   }
   async function ensureLatest() {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 1500);
     try {
-      const res = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
       if (res.ok) {
         const info = await res.json();
         if (info.version && String(info.version) > String(STAMP)) {
@@ -99,6 +101,7 @@ a:hover{color:#e3c47b}
         }
       }
     } catch (e) {}
+    finally { clearTimeout(timer); }
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
     return true;
   }
