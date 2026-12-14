@@ -33,7 +33,7 @@ a:hover{color:#e3c47b}
 </div>
 <script>
 (() => {
-  const STAMP = "20261214051720";
+  const STAMP = "20261214052043";
   const VERSION_URL = "version.json";
   const FILE = "app-" + STAMP + ".html";
   const CDN = [
@@ -93,7 +93,7 @@ a:hover{color:#e3c47b}
       const res = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const info = await res.json();
-        if (info.version && info.version !== STAMP) {
+        if (info.version && String(info.version) > String(STAMP)) {
           location.replace(location.pathname + "?v=" + encodeURIComponent(info.version) + location.hash);
           return false;
         }
