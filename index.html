@@ -33,13 +33,14 @@ a:hover{color:#e3c47b}
 </div>
 <script>
 (() => {
+  const STAMP = "20261214032816";
+  const FILE = "app-" + STAMP + ".html";
   const CDN = [
-    "https://gcore.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/app.html",
-    "https://testingcf.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/app.html",
-    "https://raw.githubusercontent.com/niceandhandsome/hextech-aram/main/app.html"
+    "https://gcore.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/" + FILE,
+    "https://testingcf.jsdelivr.net/gh/niceandhandsome/hextech-aram@main/" + FILE,
+    "https://raw.githubusercontent.com/niceandhandsome/hextech-aram/main/" + FILE
   ];
-  const STAMP = "20261214031722";
-  const CACHE = "ht-app-v1";
+  const CACHE = "ht-app-v2";
   const status = document.getElementById("status");
   const retry = document.getElementById("retry");
   let busy = false;
