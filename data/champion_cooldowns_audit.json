@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-16T07:53:54.755548+00:00",
+    "ddragonVersion": "16.24.1",
+    "communityDragonVersion": "16.24",
+    "ddragonLocale": "zh_CN",
+    "sources": {
+      "primary": "Riot Data Dragon championFull.json: spells[].cooldown (per ability rank)",
+      "crossCheck": "CommunityDragon champion JSON: spells[].cooldownCoefficients",
+      "wiki": "League of Legends Wiki is not used as a primary cooldown source"
+    },
+    "inGameVerification": false,
+    "note": "Static-data extraction and automated comparison only. No game client login, no gameplay automation, and no Riot account was used.",
+    "summary": {
+      "champions": 173,
+      "spells": 692,
+      "compared": 692,
+      "matched": 692,
+      "mismatched": 0,
+      "missingCommunityDragon": 0,
+      "rankAboveFive": 11,
+      "spellsWithZeroCooldown": 21
+    }
+  },
+  "summary": {
+    "champions": 173,
+    "spells": 692,
+    "compared": 692,
+    "matched": 692,
+    "mismatched": 0,
+    "missingCommunityDragon": 0,
+    "rankAboveFive": 11,
+    "spellsWithZeroCooldown": 21
+  },
+  "mismatches": [],
+  "missingCommunityDragon": [],
+  "rankAboveFive": [
+    {
+      "champion": "未来守护者",
+      "ability": "苍穹之跃 / 电能震荡",
+      "slot": "Q",
+      "maxrank": 6,
+      "cooldowns": [
+        16.0,
+        14.0,
+        12.0,
+        10.0,
+        8.0,
+        6.0
+      ]
+    },
+    {
+      "champion": "未来守护者",
+      "ability": "闪电领域 / 超能电荷",
+      "slot": "W",
+      "maxrank": 6,
+      "cooldowns": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ]
+    },
+    {
+      "champion": "未来守护者",
+      "ability": "雷霆一击 / 加速之门",
+      "slot": "E",
+      "maxrank": 6,
+      "cooldowns": [
+        20.0,
+        18.0,
+        16.0,
+        14.0,
+        12.0,
+        10.0
+      ]
+    },
+    {
+      "champion": "魔法猫咪",
+      "ability": "摸鱼飞弹",
+      "slot": "Q",
+      "maxrank": 6,
+      "cooldowns": [
+        6.5,
+        6.5,
+        6.5,
+        6.5,
+        6.5,
+        6.5
+      ]
+    },
+    {
+      "champion": "残月之肃",
+      "ability": "武器技能",
+      "slot": "Q",
+      "maxrank": 6,
+      "cooldowns": [
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0
+      ]
+    },
+    {
+      "champion": "残月之肃",
+      "ability": "月相轮转",
+      "slot": "W",
+      "maxrank": 6,
+      "cooldowns": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "champion": "残月之肃",
+      "ability": "武器队列系统",
+      "slot": "E",
+      "maxrank": 6,
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "兽灵行者",
+      "ability": "狂暴爪击",
+      "slot": "Q",
+      "maxrank": 6,
+      "cooldowns": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "champion": "兽灵行者",
+      "ability": "坚铁甲胄",
+      "slot": "W",
+      "maxrank": 6,
+      "cooldowns": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "champion": "兽灵行者",
+      "ability": "踏火蛮冲",
+      "slot": "E",
+      "maxrank": 6,
+      "cooldowns": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "champion": "兽灵行者",
+      "ability": "极凌飓风",
+      "slot": "R",
+      "maxrank": 6,
+      "cooldowns": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    }
+  ],
+  "spellsWithZeroCooldown": [
+    {
+      "champion": "龙血武姬",
+      "ability": "魔龙降世",
+      "slot": "R",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "荆棘之兴",
+      "ability": "狂野生长",
+      "slot": "W",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "迅捷斥候",
+      "ability": "毒性射击",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "寒冰射手",
+      "ability": "射手的专注",
+      "slot": "Q",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "祖安花火",
+      "ability": "电火迸射",
+      "slot": "Q",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "河流之王",
+      "ability": "大快朵颐",
+      "slot": "R",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "皮城执法官",
+      "ability": "爆弹重拳",
+      "slot": "W",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "炼金术士",
+      "ability": "剧毒踪迹",
+      "slot": "Q",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "死亡颂唱者",
+      "ability": "荒芜",
+      "slot": "Q",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "魔法猫咪",
+      "ability": "悠米出动！",
+      "slot": "W",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "卡牌大师",
+      "ability": "卡牌骗术",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "海洋之灾",
+      "ability": "火药桶",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "复仇之矛",
+      "ability": "撕裂",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "星界游神",
+      "ability": "游神圣坛",
+      "slot": "W",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "邪恶小法师",
+      "ability": "黑暗物质",
+      "slot": "W",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "幻翎",
+      "ability": "轻舞成双",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "残月之肃",
+      "ability": "武器队列系统",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "无畏战车",
+      "ability": "净除",
+      "slot": "W",
+      "cooldowns": [
+        12.0,
+        9.0,
+        6.0,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "暗夜猎手",
+      "ability": "圣银弩箭",
+      "slot": "W",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "不破之誓",
+      "ability": "灵蕴拳",
+      "slot": "Q",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "champion": "刀锋之影",
+      "ability": "刺客之道",
+      "slot": "E",
+      "cooldowns": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
